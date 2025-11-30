@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MannCustomz Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #1a1a2e;
+            --accent-color: #16213e;
+            --text-light: #ffffff;
+            --text-dark: #0f0f0f;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #000;
+            position: relative;
+        }
+
+        /* Background with Facebook profile image */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url('/mnt/user-data/uploads/Screenshot_30-11-2025_142844_www_facebook_com_jpeg.crdownload');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.3) contrast(1.1);
+        }
+
+        /* Fallback gradient if image doesn't load */
+        .background-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            opacity: 0.7;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 46, 0.85) 0%,
+                rgba(255, 215, 0, 0.1) 40%,
+                rgba(22, 33, 62, 0.9) 100%);
+            z-index: -1;
+        }
+
+        /* Animated particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-up 15s linear infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--primary-color), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            to { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6); }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: slideInFromBottom 1.5s ease-out;
+        }
+
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', serif;
+            font-size: 6rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            letter-spacing: 5px;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary-color), #ffa500);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Main Content Section with Videos on Sides */
+        .main-content {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 250px 1fr 250px;
+            gap: 30px;
+        }
+
+        /* Side Video Columns */
+        .video-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .video-sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .video-sidebar::-webkit-scrollbar-track {
+            background: var(--glass-bg);
+            border-radius: 10px;
+        }
+
+        .video-sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .side-video-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .side-video-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .play-icon-small {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .play-icon-small::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 8px 0 8px 15px;
+            border-color: transparent transparent transparent var(--text-dark);
+            margin-left: 3px;
+        }
+
+        .side-video-info {
+            padding: 10px;
+        }
+
+        .side-video-title {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .side-video-views {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Center Gallery Section */
+        .center-content {
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        /* Photo Gallery */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-item {
+            opacity: 1;
+            transition: all 0.5s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .gallery-item.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            display: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-wrapper {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-wrapper:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+            border-color: var(--primary-color);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #2a2a3e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-icon {
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .uploaded-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-wrapper:hover .photo-overlay {
+            transform: translateY(0);
+        }
+
+        .photo-overlay h3 {
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .photo-price {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn, .view-btn {
+            padding: 8px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn {
+            background: var(--primary-color);
+            color: var(--text-dark);
+        }
+
+        .buy-btn:hover {
+            background: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .view-btn {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--text-light);
+        }
+
+        .view-btn:hover {
+            background: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        /* Upload Sections */
+        .upload-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .upload-section {
+            text-align: center;
+        }
+
+        .upload-area {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 2px dashed var(--primary-color);
+            border-radius: 20px;
+            padding: 40px 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #fff;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        #videoInput, #photoInput, #sideVideoInput {
+            display: none;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            color: var(--primary-color);
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-lightbox:hover {
+            transform: scale(1.2);
+            color: #fff;
+        }
+
+        /* Purchase Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .payment-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        .payment-btn:hover {
+            background: var(--primary-color);
+            color: var(--text-dark);
+            transform: translateX(10px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 30px;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .video-sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                position: relative;
+                top: 0;
+                max-height: none;
+                overflow: visible;
+            }
+
+            .video-sidebar.left-videos {
+                margin-bottom: 30px;
+            }
+
+            .video-sidebar.right-videos {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .upload-container {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background with MannCustomz Facebook Image -->
+    <div class="background-container"></div>
+    <div class="background-overlay"></div>
+    
+    <!-- Animated Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">MANNCUSTOMZ</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>MANNCUSTOMZ</h1>
+            <p class="subtitle">Premium Custom Creations</p>
+            <a href="#gallery" class="cta-button">View My Work</a>
+        </div>
+    </section>
+
+    <!-- Main Content with Videos on Sides -->
+    <section class="main-content" id="gallery">
+        <div class="content-wrapper">
+            <!-- Left Video Sidebar -->
+            <div class="video-sidebar left-videos" id="leftVideos">
+                <div class="side-video-card">
+                    <div class="video-thumbnail">
+                        <div class="play-icon-small"></div>
+                    </div>
+                    <div class="side-video-info">
+                        <h4 class="side-video-title">Custom Work #1</h4>
+                        <p class="side-video-views">2.5K views</p>
+                    </div>
+                </div>
+                
+                <div class="side-video-card">
+                    <div class="video-thumbnail">
+                        <div class="play-icon-small"></div>
+                    </div>
+                    <div class="side-video-info">
+                        <h4 class="side-video-title">Process Video</h4>
+                        <p class="side-video-views">1.8K views</p>
+                    </div>
+                </div>
+
+                <div class="side-video-card">
+                    <div class="video-thumbnail">
+                        <div class="play-icon-small"></div>
+                    </div>
+                    <div class="side-video-info">
+                        <h4 class="side-video-title">Client Review</h4>
+                        <p class="side-video-views">3.2K views</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Content -->
+            <div class="center-content">
+                <h2 class="section-title">Photo Gallery</h2>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="custom">Custom Work</button>
+                    <button class="filter-btn" data-filter="products">Products</button>
+                    <button class="filter-btn" data-filter="events">Events</button>
+                    <button class="filter-btn" data-filter="portraits">Portraits</button>
+                </div>
+                
+                <div class="photo-grid" id="photoGrid">
+                    <!-- Sample Gallery Items -->
+                    <div class="gallery-item" data-category="custom">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span class="photo-icon">🎨</span>
+                            </div>
+                            <div class="photo-overlay">
+                                <h3>Custom Design #1</h3>
+                                <p class="photo-price">$299</p>
+                                <button class="buy-btn" onclick="handleBuyNow('Custom Design #1', 299)">Buy Now</button>
+                                <button class="view-btn">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="products">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span class="photo-icon">📦</span>
+                            </div>
+                            <div class="photo-overlay">
+                                <h3>Premium Package</h3>
+                                <p class="photo-price">$499</p>
+                                <button class="buy-btn" onclick="handleBuyNow('Premium Package', 499)">Buy Now</button>
+                                <button class="view-btn">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="custom">
+                        <div class="photo-wrapper">
+                            <div class="photo-placeholder">
+                                <span class="photo-icon">✨</span>
+                            </div>
+                            <div class="photo-overlay">
+                                <h3>Exclusive Custom</h3>
+                                <p class="photo-price">$799</p>
+                                <button class="buy-btn" onclick="handleBuyNow('Exclusive Custom', 799)">Buy Now</button>
+                                <button class="view-btn">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Sections -->
+                <div class="upload-container">
+                    <div class="upload-section">
+                        <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                            <div class="upload-icon">📷</div>
+                            <p class="upload-text">Add Photos</p>
+                            <p class="upload-subtext">Click or drag images</p>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" multiple>
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="upload-area" onclick="document.getElementById('sideVideoInput').click()">
+                            <div class="upload-icon">🎬</div>
+                            <p class="upload-text">Add Videos</p>
+                            <p class="upload-subtext">Click or drag videos</p>
+                        </div>
+                        <input type="file" id="sideVideoInput" accept="video/*" multiple>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Video Sidebar -->
+            <div class="video-sidebar right-videos" id="rightVideos">
+                <div class="side-video-card">
+                    <div class="video-thumbnail">
+                        <div class="play-icon-small"></div>
+                    </div>
+                    <div class="side-video-info">
+                        <h4 class="side-video-title">Tutorial #1</h4>
+                        <p class="side-video-views">5.1K views</p>
+                    </div>
+                </div>
+                
+                <div class="side-video-card">
+                    <div class="video-thumbnail">
+                        <div class="play-icon-small"></div>
+                    </div>
+                    <div class="side-video-info">
+                        <h4 class="side-video-title">Showcase</h4>
+                        <p class="side-video-views">4.3K views</p>
+                    </div>
+                </div>
+
+                <div class="side-video-card">
+                    <div class="video-thumbnail">
+                        <div class="play-icon-small"></div>
+                    </div>
+                    <div class="side-video-info">
+                        <h4 class="side-video-title">Latest Work</h4>
+                        <p class="side-video-views">2.9K views</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Complete Your Purchase</h2>
+            <div class="purchase-details">
+                <h3 id="purchase-item"></h3>
+                <p class="photo-price" id="purchase-price"></p>
+                <div class="payment-options">
+                    <h4>Select Payment Method:</h4>
+                    <button class="payment-btn" onclick="redirectToPayment('paypal')">
+                        <span>💳</span> PayPal
+                    </button>
+                    <button class="payment-btn" onclick="redirectToPayment('stripe')">
+                        <span>💰</span> Stripe
+                    </button>
+                    <button class="payment-btn" onclick="redirectToPayment('cashapp')">
+                        <span>💵</span> Cash App
+                    </button>
+                    <button class="payment-btn" onclick="redirectToPayment('venmo')">
+                        <span>📱</span> Venmo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 MannCustomz. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(26, 26, 46, 0.95)';
+                header.style.padding = '15px 50px';
+            } else {
+                header.style.background = 'var(--glass-bg)';
+                header.style.padding = '20px 50px';
+            }
+        });
+
+        // Photo Gallery Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.dataset.filter;
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                        setTimeout(() => {
+                            item.style.display = 'block';
+                        }, 10);
+                    } else {
+                        item.classList.add('hidden');
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 500);
+                    }
+                });
+            });
+        });
+
+        // Photo Upload Handler
+        document.getElementById('photoInput').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const photoGrid = document.getElementById('photoGrid');
+
+            if (files.length > 0) {
+                for (let file of files) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        const galleryItem = document.createElement('div');
+                        galleryItem.className = 'gallery-item';
+                        galleryItem.dataset.category = 'custom';
+                        
+                        const price = prompt(`Enter price for ${file.name}:`, '99');
+                        const itemName = file.name.replace(/\.[^/.]+$/, "");
+                        
+                        galleryItem.innerHTML = `
+                            <div class="photo-wrapper">
+                                <img src="${e.target.result}" alt="${itemName}" class="uploaded-photo">
+                                <div class="photo-overlay">
+                                    <h3>${itemName}</h3>
+                                    <p class="photo-price">$${price || '99'}</p>
+                                    <button class="buy-btn" onclick="handleBuyNow('${itemName}', ${price || 99})">Buy Now</button>
+                                    <button class="view-btn" onclick="openLightbox('${e.target.result}')">Quick View</button>
+                                </div>
+                            </div>
+                        `;
+                        
+                        photoGrid.appendChild(galleryItem);
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+
+        // Side Video Upload Handler
+        document.getElementById('sideVideoInput').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const leftVideos = document.getElementById('leftVideos');
+            const rightVideos = document.getElementById('rightVideos');
+            
+            if (files.length > 0) {
+                Array.from(files).forEach((file, index) => {
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'side-video-card';
+                    
+                    const video = document.createElement('video');
+                    video.style.width = '100%';
+                    video.style.height = '150px';
+                    video.style.objectFit = 'cover';
+                    video.controls = true;
+                    video.src = URL.createObjectURL(file);
+                    
+                    const videoInfo = document.createElement('div');
+                    videoInfo.className = 'side-video-info';
+                    videoInfo.innerHTML = `
+                        <h4 class="side-video-title">${file.name.replace(/\.[^/.]+$/, "")}</h4>
+                        <p class="side-video-views">New upload</p>
+                    `;
+                    
+                    videoCard.appendChild(video);
+                    videoCard.appendChild(videoInfo);
+                    
+                    // Alternate between left and right sidebars
+                    if (index % 2 === 0) {
+                        leftVideos.appendChild(videoCard);
+                    } else {
+                        rightVideos.appendChild(videoCard);
+                    }
+                });
+            }
+        });
+
+        // Lightbox functionality
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+
+        document.querySelector('.close-lightbox').addEventListener('click', () => {
+            document.getElementById('lightbox').classList.remove('active');
+        });
+
+        // Purchase Modal functionality
+        let currentPurchase = {};
+
+        function handleBuyNow(itemName, price) {
+            currentPurchase = { name: itemName, price: price };
+            
+            const modal = document.getElementById('purchaseModal');
+            const purchaseItem = document.getElementById('purchase-item');
+            const purchasePrice = document.getElementById('purchase-price');
+            
+            purchaseItem.textContent = itemName;
+            purchasePrice.textContent = `$${price}`;
+            
+            modal.classList.add('active');
+        }
+
+        document.querySelector('.close-modal').addEventListener('click', () => {
+            document.getElementById('purchaseModal').classList.remove('active');
+        });
+
+        // Payment redirection - CUSTOMIZE THESE URLS
+        function redirectToPayment(method) {
+            const paymentUrls = {
+                paypal: 'https://paypal.me/yourusername',  // Replace with your PayPal
+                stripe: 'https://buy.stripe.com/yourlink',  // Replace with your Stripe
+                cashapp: 'https://cash.app/$yourtag',      // Replace with your Cash App
+                venmo: 'https://venmo.com/yourusername'    // Replace with your Venmo
+            };
+            
+            const url = paymentUrls[method];
+            if (url) {
+                window.open(url, '_blank');
+            } else {
+                alert('Please configure your ' + method + ' payment URL');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            const modal = document.getElementById('purchaseModal');
+            
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Initialize particles on load
+        window.addEventListener('load', createParticles);
+
+        // Add hover effects
+        document.querySelectorAll('.side-video-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+    </script>
+</body>
+</html>
